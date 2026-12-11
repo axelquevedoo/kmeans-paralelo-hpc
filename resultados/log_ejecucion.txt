@@ -1,0 +1,130 @@
+﻿=== 1/4 Especificaciones del equipo ===
+# Especificaciones del equipo de cómputo
+
+| Componente | Valor |
+|---|---|
+| CPU | AMD Ryzen 5 4600H with Radeon Graphics |
+| Núcleos físicos | 6 |
+| Hilos lógicos (SMT) | 12 |
+| Frecuencia base / máx. reportada | 3000 MHz / 3000 MHz |
+| RAM total | 15.4 GiB |
+| GPU | No se usó (proyecto 100 % CPU) |
+| Sistema operativo | Windows 10 (10.0.26300) |
+| Python | 3.11.9 |
+| NumPy | 2.2.6 |
+| Numba | 0.61.2 (capa de hilos: default) |
+
+=== 2/4 Verificación de correctitud ===
+# Verificación de correctitud
+
+Datos: Covertype 581012 x 54, k = 7, 30 iteraciones, mismos centroides iniciales (semilla 42). Referencia: versión secuencial.
+
+| Versión | Máx. dif. centroides | Dif. relativa inercia | Etiquetas iguales | Resultado |
+|---|---|---|---|---|
+| Memoria compartida (Numba), p=2 | 1.94e-12 | 2.67e-14 | 100.0000 % | OK |
+| Memoria distribuida (procesos), p=2 | 1.94e-12 | 2.67e-14 | 100.0000 % | OK |
+| Memoria compartida (Numba), p=4 | 4.73e-12 | 3.29e-14 | 100.0000 % | OK |
+| Memoria distribuida (procesos), p=4 | 4.73e-12 | 3.29e-14 | 100.0000 % | OK |
+| Memoria compartida (Numba), p=8 | 3.68e-12 | 3.22e-14 | 100.0000 % | OK |
+| Memoria distribuida (procesos), p=8 | 3.68e-12 | 3.19e-14 | 100.0000 % | OK |
+| scikit-learn KMeans (lloyd), 30 iter. | 3.05e-12 | 1.59e-15 | 99.9993 % | OK (tol. 1e-6) |
+
+**Resultado global: TODAS LAS VERSIONES COINCIDEN**
+=== 3/4 Experimentos de rendimiento ===
+secuencial   p=1   rep=1  cómputo=4.331 s  preparación=0.000 s
+secuencial   p=1   rep=2  cómputo=4.263 s  preparación=0.000 s
+secuencial   p=1   rep=3  cómputo=4.352 s  preparación=0.000 s
+secuencial   p=1   rep=4  cómputo=4.335 s  preparación=0.000 s
+secuencial   p=1   rep=5  cómputo=4.276 s  preparación=0.000 s
+compartida   p=1   rep=1  cómputo=4.361 s  preparación=0.000 s
+compartida   p=1   rep=2  cómputo=4.353 s  preparación=0.000 s
+compartida   p=1   rep=3  cómputo=4.321 s  preparación=0.000 s
+compartida   p=1   rep=4  cómputo=4.390 s  preparación=0.000 s
+compartida   p=1   rep=5  cómputo=4.298 s  preparación=0.000 s
+compartida   p=2   rep=1  cómputo=2.296 s  preparación=0.000 s
+compartida   p=2   rep=2  cómputo=2.371 s  preparación=0.000 s
+compartida   p=2   rep=3  cómputo=2.244 s  preparación=0.000 s
+compartida   p=2   rep=4  cómputo=2.223 s  preparación=0.000 s
+compartida   p=2   rep=5  cómputo=2.219 s  preparación=0.000 s
+compartida   p=4   rep=1  cómputo=1.342 s  preparación=0.000 s
+compartida   p=4   rep=2  cómputo=1.265 s  preparación=0.000 s
+compartida   p=4   rep=3  cómputo=1.330 s  preparación=0.000 s
+compartida   p=4   rep=4  cómputo=1.350 s  preparación=0.000 s
+compartida   p=4   rep=5  cómputo=1.312 s  preparación=0.000 s
+compartida   p=6   rep=1  cómputo=0.952 s  preparación=0.000 s
+compartida   p=6   rep=2  cómputo=0.976 s  preparación=0.000 s
+compartida   p=6   rep=3  cómputo=0.961 s  preparación=0.000 s
+compartida   p=6   rep=4  cómputo=0.954 s  preparación=0.000 s
+compartida   p=6   rep=5  cómputo=0.962 s  preparación=0.000 s
+compartida   p=8   rep=1  cómputo=0.778 s  preparación=0.000 s
+compartida   p=8   rep=2  cómputo=0.769 s  preparación=0.000 s
+compartida   p=8   rep=3  cómputo=0.773 s  preparación=0.000 s
+compartida   p=8   rep=4  cómputo=0.760 s  preparación=0.000 s
+compartida   p=8   rep=5  cómputo=0.769 s  preparación=0.000 s
+compartida   p=12  rep=1  cómputo=0.584 s  preparación=0.000 s
+compartida   p=12  rep=2  cómputo=0.605 s  preparación=0.000 s
+compartida   p=12  rep=3  cómputo=0.605 s  preparación=0.000 s
+compartida   p=12  rep=4  cómputo=0.633 s  preparación=0.000 s
+compartida   p=12  rep=5  cómputo=0.620 s  preparación=0.000 s
+distribuida  p=1   rep=1  cómputo=4.248 s  preparación=2.300 s
+distribuida  p=1   rep=2  cómputo=4.318 s  preparación=2.560 s
+distribuida  p=1   rep=3  cómputo=4.383 s  preparación=2.282 s
+distribuida  p=1   rep=4  cómputo=4.407 s  preparación=2.253 s
+distribuida  p=1   rep=5  cómputo=4.905 s  preparación=2.310 s
+distribuida  p=2   rep=1  cómputo=2.219 s  preparación=2.412 s
+distribuida  p=2   rep=2  cómputo=2.261 s  preparación=2.297 s
+distribuida  p=2   rep=3  cómputo=2.215 s  preparación=2.385 s
+distribuida  p=2   rep=4  cómputo=2.255 s  preparación=2.369 s
+distribuida  p=2   rep=5  cómputo=2.263 s  preparación=2.524 s
+distribuida  p=4   rep=1  cómputo=1.298 s  preparación=2.761 s
+distribuida  p=4   rep=2  cómputo=1.260 s  preparación=2.598 s
+distribuida  p=4   rep=3  cómputo=1.282 s  preparación=2.749 s
+distribuida  p=4   rep=4  cómputo=1.290 s  preparación=2.710 s
+distribuida  p=4   rep=5  cómputo=1.309 s  preparación=2.768 s
+distribuida  p=6   rep=1  cómputo=0.908 s  preparación=4.202 s
+distribuida  p=6   rep=2  cómputo=0.899 s  preparación=4.464 s
+distribuida  p=6   rep=3  cómputo=0.914 s  preparación=2.891 s
+distribuida  p=6   rep=4  cómputo=0.915 s  preparación=2.889 s
+distribuida  p=6   rep=5  cómputo=0.899 s  preparación=2.918 s
+distribuida  p=8   rep=1  cómputo=0.716 s  preparación=3.206 s
+distribuida  p=8   rep=2  cómputo=0.714 s  preparación=3.200 s
+distribuida  p=8   rep=3  cómputo=0.715 s  preparación=3.228 s
+distribuida  p=8   rep=4  cómputo=0.734 s  preparación=3.314 s
+distribuida  p=8   rep=5  cómputo=0.729 s  preparación=3.384 s
+distribuida  p=12  rep=1  cómputo=0.676 s  preparación=4.469 s
+distribuida  p=12  rep=2  cómputo=0.722 s  preparación=4.418 s
+distribuida  p=12  rep=3  cómputo=0.586 s  preparación=4.124 s
+distribuida  p=12  rep=4  cómputo=0.571 s  preparación=4.116 s
+distribuida  p=12  rep=5  cómputo=0.565 s  preparación=4.054 s
+
+Mediciones guardadas en C:\Users\migue\Parcialdos\resultados\mediciones.csv
+=== 4/4 Análisis y gráficas ===
+# Resultados de rendimiento
+
+Repeticiones por configuración: 5. Tiempos en segundos (media ± desviación estándar muestral) de 30 iteraciones de K-Means sobre Covertype (581 012 × 54, k = 7).
+
+**Línea base secuencial:** T₁ = 4.311 ± 0.039 s
+
+**Fracción paralelizable medida con perfilado** (tiempo del paso de asignación / tiempo total en la versión secuencial): f ≈ 0.9992
+
+| Versión | p | Tiempo cómputo (s) | Preparación (s) | Speedup | Eficiencia | f Amdahl (despejada) | Karp-Flatt | Speedup incl. preparación |
+|---|---|---|---|---|---|---|---|---|
+| Memoria compartida (Numba, hilos) | 1 | 4.345 ± 0.036 | 0.000 | 0.99 | 0.99 | — | — | 0.99 |
+| Memoria compartida (Numba, hilos) | 2 | 2.271 ± 0.064 | 0.000 | 1.90 | 0.95 | 0.947 | 0.053 | 1.90 |
+| Memoria compartida (Numba, hilos) | 4 | 1.320 ± 0.034 | 0.000 | 3.27 | 0.82 | 0.925 | 0.075 | 3.27 |
+| Memoria compartida (Numba, hilos) | 6 | 0.961 ± 0.009 | 0.000 | 4.49 | 0.75 | 0.932 | 0.068 | 4.49 |
+| Memoria compartida (Numba, hilos) | 8 | 0.770 ± 0.007 | 0.000 | 5.60 | 0.70 | 0.939 | 0.061 | 5.60 |
+| Memoria compartida (Numba, hilos) | 12 | 0.609 ± 0.018 | 0.000 | 7.08 | 0.59 | 0.937 | 0.063 | 7.08 |
+| Memoria distribuida (procesos) | 1 | 4.452 ± 0.261 | 2.341 | 0.97 | 0.97 | — | — | 0.63 |
+| Memoria distribuida (procesos) | 2 | 2.243 ± 0.024 | 2.397 | 1.92 | 0.96 | 0.960 | 0.040 | 0.93 |
+| Memoria distribuida (procesos) | 4 | 1.288 ± 0.018 | 2.717 | 3.35 | 0.84 | 0.935 | 0.065 | 1.08 |
+| Memoria distribuida (procesos) | 6 | 0.907 ± 0.008 | 3.473 | 4.75 | 0.79 | 0.948 | 0.052 | 0.98 |
+| Memoria distribuida (procesos) | 8 | 0.722 ± 0.009 | 3.266 | 5.97 | 0.75 | 0.952 | 0.048 | 1.08 |
+| Memoria distribuida (procesos) | 12 | 0.624 ± 0.071 | 4.236 | 6.91 | 0.58 | 0.933 | 0.067 | 0.89 |
+
+**Fracción paralela f ajustada (mínimos cuadrados, Ley de Amdahl):**
+
+- Memoria compartida (Numba, hilos): f = 0.9350  →  speedup máximo teórico 1/(1−f) = 15.4
+- Memoria distribuida (procesos): f = 0.9434  →  speedup máximo teórico 1/(1−f) = 17.7
+
+Gráficas guardadas en C:\Users\migue\Parcialdos\resultados

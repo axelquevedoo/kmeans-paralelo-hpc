@@ -1,0 +1,13 @@
+# Datos (se descargan automáticamente con comun/datos.py)
+datos/
+
+# Python / Numba
+__pycache__/
+*.pyc
+*.nbi
+*.nbc
+
+# Entornos
+.venv/
+venv/
+.env
