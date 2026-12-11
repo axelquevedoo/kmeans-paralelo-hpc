@@ -1,16 +1,16 @@
 # Guion de presentación (10 min + 5 de preguntas)
 
-Reparto sugerido para 3 integrantes (si son 2, la Persona 3 se divide entre ambos).
-**Todos deben poder explicar cualquier parte del código.**
+Presenta: **Quevedo Barrios Axel Miguel** (trabajo individual).
+Hay que poder explicar cualquier parte del código.
 
-| Min | Quién | Tema | Qué mostrar |
-|---|---|---|---|
-| 0–1.5 | Persona 1 | Problema y dataset | Covertype 581 012 × 54, k = 7; qué es K-Means; dos pasos de Lloyd |
-| 1.5–3 | Persona 1 | Versión secuencial y perfilado | `comun/kmeans_base.py` (kernel); asignación = 99.92 % del tiempo → f ≈ 0.9992 |
-| 3–5 | Persona 2 | Memoria compartida | `kmeans_numba.py`: `prange`, bloques, acumuladores privados, reducción |
-| 5–7 | Persona 3 | Memoria distribuida | `kmeans_procesos.py`: Scatter, Bcast, Reduce, Gather; costo de preparación |
-| 7–9 | Persona 2 | Resultados | Gráficas de tiempo, speedup vs. ideal, eficiencia; tabla de correctitud |
-| 9–10 | Persona 3 | Interpretación | Amdahl (f perfilada vs. f ajustada), Karp-Flatt, turbo, SMT, memoria |
+| Min | Tema | Qué mostrar |
+|---|---|---|
+| 0–1.5 | Problema y dataset | Covertype 581 012 × 54, k = 7; qué es K-Means; dos pasos de Lloyd |
+| 1.5–3 | Versión secuencial y perfilado | `comun/kmeans_base.py` (kernel); asignación = 99.92 % del tiempo → f ≈ 0.9992 |
+| 3–5 | Memoria compartida | `kmeans_numba.py`: `prange`, bloques, acumuladores privados, reducción |
+| 5–7 | Memoria distribuida | `kmeans_procesos.py`: Scatter, Bcast, Reduce, Gather; costo de preparación |
+| 7–9 | Resultados | Gráficas de tiempo, speedup vs. ideal, eficiencia; tabla de correctitud |
+| 9–10 | Interpretación | Amdahl (f perfilada vs. f ajustada), Karp-Flatt, turbo, SMT, memoria |
 
 ## Demo en vivo (≈1 min, dentro del bloque de resultados)
 

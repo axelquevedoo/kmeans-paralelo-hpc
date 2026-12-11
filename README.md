@@ -2,7 +2,7 @@
 
 **Materia:** Cómputo de Alto Rendimiento · Ingeniería en Datos e Inteligencia Artificial, 7.º cuatrimestre
 **Tipo:** Evidencia de producto — Proyecto de programación paralela
-**Integrantes:** _(escribir nombres del equipo)_
+**Alumno:** Quevedo Barrios Axel Miguel (trabajo individual)
 
 Implementación del algoritmo K-Means (Lloyd) en tres versiones — **secuencial**,
 **paralela en memoria compartida** (hilos con Numba `prange`) y **paralela en memoria

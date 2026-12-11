@@ -1,6 +1,6 @@
 # Reporte técnico — K-Means paralelo desde cero (P1)
 
-**Materia:** Cómputo de Alto Rendimiento · **Equipo:** _(nombres)_ · **Fecha:** diciembre 2026
+**Materia:** Cómputo de Alto Rendimiento · **Alumno:** Quevedo Barrios Axel Miguel (individual) · **Fecha:** diciembre 2026
 
 ## 1. Problema
 
@@ -175,8 +175,8 @@ generar la estructura del repositorio, escribir el código de las tres versiones
 de los scripts de experimentos/gráficas, redactar el README y un primer borrador de
 este reporte e interpretación. Los experimentos se ejecutaron en el equipo descrito y
 todos los números provienen de esas mediciones (`resultados/mediciones.csv`).
-El equipo revisó, ejecutó y estudió el código para poder explicar cada parte en la
-presentación. _(Ajusten este párrafo para que describa exactamente cómo lo usaron.)_
+El alumno definió el proyecto a partir de las instrucciones de la actividad, revisó
+los resultados y estudió el código para poder explicar cada parte en la presentación.
 
 ## Referencias
 
